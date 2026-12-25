@@ -2,54 +2,54 @@
 
 An AI-powered troubleshooting assistant that helps heavy equipment technicians understand fault codes, investigate machine issues and find relevant diagnostic procedures from PDF service manuals.
 
-Built using **Flutter, Python, FastAPI, PostgreSQL, pgvector and Retrieval-Augmented Generation (RAG).**
+Built using **Flutter, Python, FastAPI, PostgreSQL, pgvector, Qwen LLM and Retrieval-Augmented Generation (RAG).**
 
 ## Overview
 
 Heavy equipment technicians often need to search through lengthy service manuals to identify fault codes, understand machine symptoms and locate troubleshooting procedures.
 
-This project aims to simplify that process using AI-powered document retrieval and question answering.
+This project simplifies that process using AI-powered document retrieval and question answering.
 
-Technicians can ask questions in natural language and receive answers grounded in the ingested service manuals, with references to the source document and page number.
+Technicians can ask questions in natural language and receive answers grounded in ingested service manuals, with references to the source document and page number.
 
 ## Key Features
 
 - **PDF Manual Processing:** Extracts text and tables from PDF service manuals.
 - **Document Chunking:** Splits extracted content into searchable sections.
 - **Semantic Search:** Uses embeddings and PostgreSQL with pgvector to retrieve relevant information.
-- **AI-powered Question Answering:** Uses an LLM to generate responses based on retrieved manual content.
+- **AI-powered Question Answering:** Uses Qwen LLM to generate responses based on retrieved manual content.
 - **Source References:** Provides document names and page numbers for retrieved evidence.
-- **Evidence-based Responses:** Designed to indicate when the available manuals do not contain sufficient supporting information.
+- **Evidence-based Responses:** Indicates when available manuals do not contain sufficient supporting information.
 - **Flutter Interface:** Provides a chat-based interface for technicians.
 
 ## Architecture
 
 ```text
-             Technician
-                  |
-                  v
-           Flutter Frontend
-                  |
-                  v
-             FastAPI
-                  |
-          +-------+-------+
-          |               |
-          v               v
-    PostgreSQL        LLM API
-     + pgvector       (Gemini)
-          |
-          v
-    Manual Retrieval
-          |
-          v
-    Relevant Context
-          |
-          v
-       AI Answer
-          |
-          v
-      Flutter UI
+                 Technician
+                      |
+                      v
+               Flutter Frontend
+                      |
+                      v
+                  FastAPI
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+       PostgreSQL          Qwen LLM
+        + pgvector       (Inference)
+             |
+             v
+       Manual Retrieval
+             |
+             v
+       Relevant Context
+             |
+             v
+        AI Answer
+             |
+             v
+         Flutter UI
 ```
 
 ## Technology Stack
@@ -62,14 +62,14 @@ Technicians can ask questions in natural language and receive answers grounded i
 | Vector Search | pgvector |
 | PDF Processing | PyMuPDF, pdfplumber |
 | Embeddings | Sentence Transformers |
-| LLM | Google Gemini API |
+| LLM | Qwen |
 | API Communication | REST API |
 | Containerisation | Docker |
 
 ## Project Structure
 
 ```text
-heavyEquipAssistant/
+HeavyEquipmentAI/
 │
 ├── backend/
 │   ├── app/
@@ -113,14 +113,14 @@ heavyEquipAssistant/
 - Flutter SDK
 - Docker Desktop
 - PostgreSQL with pgvector
-- Gemini API key
+- Qwen model access through a configured inference runtime or API
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/heavy-equipment-fault-code-assistant.git
+git clone https://github.com/JananiJSJ/HeavyEquipmentAI.git
 
-cd heavy-equipment-fault-code-assistant
+cd HeavyEquipmentAI
 ```
 
 ### 2. Start PostgreSQL with pgvector
@@ -155,7 +155,7 @@ pip install -r requirements.txt
 
 Configure your environment variables in a `.env` file using the variable names expected by the backend configuration.
 
-Add your database connection details and Gemini API key. Never commit this file.
+Add your database connection details and Qwen inference configuration. Never commit this file.
 
 ### 4. Run FastAPI
 
@@ -181,7 +181,7 @@ flutter pub get
 flutter run -d chrome
 ```
 
-Make sure the backend is running before testing the chat interface.
+Make sure the backend and configured Qwen inference service are running before testing the chat interface.
 
 ## Current Development Status
 
@@ -193,20 +193,18 @@ Make sure the backend is running before testing the chat interface.
 | Embedding generation | Implemented |
 | PostgreSQL + pgvector integration | Implemented |
 | Semantic retrieval | Implemented |
-| Gemini answer generation | Implemented |
+| Qwen LLM integration | Integration in progress |
 | Source reference support | Implemented |
 | Flutter chat interface | Implemented |
 | Chat history persistence | Planned |
 | Functional settings | Planned |
 | Improved manual management UI | Planned |
-| Qwen model integration | Planned |
 
 ## Future Improvements
 
 - Persistent chat history and conversation management.
 - Functional application settings.
 - Manual upload and management through the Flutter interface.
-- Qwen model integration.
 - Improved PDF table extraction.
 - More robust fault-code and torque-value retrieval.
 - Better source citations and diagnostic workflows.
@@ -222,5 +220,7 @@ AI-generated responses must be verified against the applicable manufacturer serv
 **Janani Lakshminarayanan**
 
 GitHub: [JananiJSJ](https://github.com/JananiJSJ)
+
+Project Repository: [HeavyEquipmentAI](https://github.com/JananiJSJ/HeavyEquipmentAI)
 
 Developed as a practical project exploring Generative AI, Retrieval-Augmented Generation, vector databases and AI-powered engineering applications.
